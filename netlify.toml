@@ -1,0 +1,27 @@
+# Netlify configuration for Astro
+
+[build]
+  # Comando para construir el sitio
+  command = "npm run build"
+  
+  # Directorio que contiene los archivos construidos
+  publish = "dist"
+
+[build.environment]
+  # Versión de Node.js para el build
+  NODE_VERSION = "20"
+
+# Configuración para Single Page Application (SPA)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de seguridad
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
